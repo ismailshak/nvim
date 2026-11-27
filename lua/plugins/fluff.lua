@@ -10,6 +10,8 @@ return {
 		opts = {
 			file_types = { "markdown", "codecompanion" },
 			render_modes = true,
+			anti_conceal = { disabled_modes = { "n", "c" } },
+			win_options = { concealcursor = { rendered = "nc" } },
 			completions = { blink = { enabled = true } },
 			sign = {
 				enabled = false,
