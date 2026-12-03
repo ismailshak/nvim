@@ -341,11 +341,4 @@ function M.treesitter_repeat()
 	api.map(modes, "T", repeatable.builtin_T_expr, "Till character backwards", { expr = true })
 end
 
-function M.tmux_navigator()
-	api.nmap("<C-h>", "<CMD>TmuxNavigateLeft<CR>", "Navigate to neovim or tmux pane to the left")
-	api.nmap("<C-l>", "<CMD>TmuxNavigateRight<CR>", "Navigate to neovim or tmux pane to the right")
-	api.nmap("<C-j>", "<CMD>TmuxNavigateDown<CR>", "Navigate to neovim or tmux pane below")
-	api.nmap("<C-k>", "<CMD>TmuxNavigateUp<CR>", "Navigate to neovim or tmux pane above")
-end
-
 return M

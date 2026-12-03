@@ -279,18 +279,24 @@ return {
 	},
 
 	{
-		"christoomey/vim-tmux-navigator",
-		cmd = {
-			"TmuxNavigateLeft",
-			"TmuxNavigateDown",
-			"TmuxNavigateUp",
-			"TmuxNavigateRight",
-			"TmuxNavigatePrevious",
-			"TmuxNavigatorProcessList",
+		-- Ctrl+h/j/k/l move across Neovim splits, then into the next herdr or tmux pane.
+		-- Not lazy because setup() writes the file herdr checks to forward these keys to Neovim.
+		"aimdevlee/herdr-nvim-nav",
+		lazy = false,
+		dependencies = {
+			{
+				"christoomey/vim-tmux-navigator",
+				-- herdr-nvim-nav maps Ctrl+h/j/k/l itself
+				init = function()
+					vim.g.tmux_navigator_no_mappings = 1
+				end,
+			},
 		},
-		init = function()
-			vim.g.tmux_navigator_no_mappings = 1
-			mappings.tmux_navigator()
+		config = function()
+			-- The default keymaps also take Ctrl+arrows, overriding the Ctrl+Left/Right WORD motions
+			require("herdr-nvim-nav").setup({
+				keymaps = { left = { "<C-h>" }, down = { "<C-j>" }, up = { "<C-k>" }, right = { "<C-l>" } },
+			})
 		end,
 	},
 }
