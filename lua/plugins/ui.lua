@@ -194,6 +194,7 @@ return {
 				},
 			})
 			require("utils.tools.codediff").setup_winbars()
+			require("utils.tools.codediff").setup_markdown_rendering()
 		end,
 	},
 

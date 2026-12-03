@@ -11,7 +11,16 @@ return {
 			file_types = { "markdown", "codecompanion" },
 			render_modes = true,
 			anti_conceal = { disabled_modes = { "n", "c" } },
-			win_options = { concealcursor = { rendered = "nc" } },
+			-- conceallevel 0 applies to windows render-markdown is not rendering, such as codediff panes. Without it,
+			-- render-markdown sets them to the conceallevel of the window it loaded in.
+			win_options = { conceallevel = { default = 0 }, concealcursor = { rendered = "nc" } },
+			-- Called before render-markdown first renders a buffer, so a markdown file first loaded in a codediff pane never
+			-- renders
+			on = {
+				attach = function(ctx)
+					require("utils.tools.codediff").disable_markdown_rendering(ctx.buf)
+				end,
+			},
 			completions = { blink = { enabled = true } },
 			sign = {
 				enabled = false,
