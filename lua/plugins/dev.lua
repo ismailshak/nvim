@@ -280,9 +280,11 @@ return {
 
 	{
 		-- Ctrl+h/j/k/l move across Neovim splits, then into the next herdr or tmux pane.
-		-- Not lazy because setup() writes the file herdr checks to forward these keys to Neovim.
+		-- Not lazy because setup() writes the file herdr checks to forward these keys to Neovim
 		"aimdevlee/herdr-nvim-nav",
 		lazy = false,
+		-- Installs the herdr plugin at the checked-out commit so lazy-lock.json owns both sides
+		build = 'command -v herdr >/dev/null || exit 0; herdr plugin install aimdevlee/herdr-nvim-nav --ref "$(git rev-parse HEAD)" --yes',
 		dependencies = {
 			{
 				"christoomey/vim-tmux-navigator",
